@@ -142,7 +142,7 @@ button.primary{
   border:2px solid rgba(255,255,255,.4);
 }
 #scopeH{position:fixed;left:50%;top:50%;width:min(56vh,56vw);height:1.5px;background:rgba(255,70,70,.8);transform:translate(-50%,-50%)}
-#scopeV{position:fixed;left:50%;top:50%;width:1.5px;height:min(56vh,56vw);background:rgba(255,70,70,.8);transform:translate(-50%,-50%)}
+#scopeV{position:fixed;left:50%;top:50%;width:min(56vh,56vw);height:1.5px;background:rgba(255,70,70,.8);transform:translate(-50%,-50%)}
 #scopeDot{position:fixed;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#ff3535;transform:translate(-50%,-50%)}
 #scopeText{
   position:fixed;left:50%;bottom:calc(16% + env(safe-area-inset-bottom,0px));
@@ -201,7 +201,6 @@ button.primary{
   background:var(--panel);z-index:200;
 }
 
-/* ===== NOVO DESIGN DA TELA INICIAL ===== */
 #menu{
   display:flex;
   background:radial-gradient(circle at 50% 35%,rgba(140,28,18,.28),rgba(8,7,8,.88) 72%);
@@ -331,16 +330,15 @@ button.primary{
 }
 .rowCard label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#ffd6be}
 .rowCard input[type=range]{width:100%;accent-color:#ff5442;height:26px}
-.creditsBox{
-  background:rgba(20,16,14,.85);border:1px solid rgba(255,210,125,.24);
+.creditsCard{
+  background:rgba(20,16,14,.85);border:1px solid rgba(255,210,125,.26);
   border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;
 }
-.creditsTitle{font-size:12px;font-weight:800;color:#ffd27d;letter-spacing:.4px}
-.creditsName{font-size:13px;font-weight:800;color:#fff}
+.creditsLabel{font-size:12px;font-weight:700;color:#ffd6be}
+.creditsValue{font-size:13px;font-weight:800;color:#ffd27d}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 
-/* Inventário estilo The Walking Zombie 2 */
 .invWrap{max-width:900px;width:100%;display:flex;flex-direction:column;gap:10px;max-height:94vh}
 .invTop{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
@@ -506,9 +504,9 @@ button.primary{
         <button type="button" id="btnDist">👁 Render: Médio</button>
       </div>
     </div>
-    <div class="creditsBox">
-      <span class="creditsTitle">🏅 Créditos</span>
-      <span class="creditsName">Victor Hugo</span>
+    <div class="creditsCard">
+      <span class="creditsLabel">🏅 Créditos</span>
+      <span class="creditsValue">Victor Hugo</span>
     </div>
     <button type="button" id="btnFs">⛶ TELA CHEIA</button>
     <button type="button" id="btnCfgClose" class="primary">CONCLUÍDO</button>
@@ -859,7 +857,6 @@ syncScreenVisibility();
     legendary: { label: 'Lendária', color: '#ffb703', weight: 5  }
   };
 
-  // Base compatível com até 40 armas (cada arma usa família `model` + variações por índice/raridade)
   const WEAPONS = [
     { name: 'Pistola 9mm', icon: '🔫', rarity: 'common', ammo: '9mm', delay: 0.25, dmg: 2.4, pel: 1, sp: 0.004, mag: 15, rel: 0.95, pool: 30, freq: 240, ty: 'square', model: 'pistol', muzzleZ: -0.35 },
     { name: 'Escopeta Tática', icon: '💥', rarity: 'uncommon', ammo: '12G', delay: 0.78, dmg: 1.6, pel: 6, sp: 0.055, mag: 8, rel: 1.7, pool: 16, freq: 105, ty: 'sawtooth', model: 'shotgun', muzzleZ: -0.74 },
@@ -991,7 +988,6 @@ syncScreenVisibility();
     addNoise(ctx, w, h, 350, ['#121317', '#32353d']);
   }, 40, 1);
 
-  // 3 estilos arquitetônicos de fachada
   function makeFacadeTex(styleIndex) {
     return makeCanvasTex(256, 256, (ctx, w, h) => {
       if (styleIndex === 0) {
@@ -1363,7 +1359,6 @@ syncScreenVisibility();
     return null;
   }
 
-  // ============== ARMAS 3D (SUPORTE A 40 ARMAS + MÃOS + EFEITOS) ==============
   const matMetalDark = new T.MeshStandardMaterial({ color: 0x1e2229, metalness: 0.78, roughness: 0.28 });
   const matSteel = new T.MeshStandardMaterial({ color: 0xb0b8c4, metalness: 0.88, roughness: 0.18 });
   const matWood = new T.MeshStandardMaterial({ color: 0x6e3d1a, metalness: 0.08, roughness: 0.68 });
@@ -1579,7 +1574,6 @@ syncScreenVisibility();
     setTimeout(() => camera.remove(arc), 120);
   }
 
-  // ============== ZUMBIS ARTICULADOS & ANIMADOS ==============
   const zSkinMat = new T.MeshStandardMaterial({ map: zSkinTex, roughness: 0.65 });
   const zFaceMat = new T.MeshStandardMaterial({ map: zFaceTex, roughness: 0.6 });
   const zClothesMat = new T.MeshStandardMaterial({ map: zClothesTex, roughness: 0.8 });
@@ -2141,7 +2135,6 @@ syncScreenVisibility();
     }
   }
 
-  // ============== CRAFT & INVENTÁRIO ESTILO THE WALKING ZOMBIE 2 ==============
   const MAT_LABELS = { m: 'Sucata', w: 'Madeira', c: 'Pano', g: 'Pólvora' };
   const RECIPES = [
     { label: 'Granada', cost: { m: 2, g: 1 }, grant: () => { gameState.mats.gr++; toast('+1 Granada'); } },
